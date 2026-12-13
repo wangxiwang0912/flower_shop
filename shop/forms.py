@@ -62,3 +62,22 @@ class CheckoutForm(forms.ModelForm):
         if len(digits) < 10:
             raise ValidationError("Укажите номер телефона в формате +7 900 000-00-00.")
         return phone
+
+class ProfileForm(forms.ModelForm):
+    """Редактирование данных клиента в личном кабинете."""
+
+    class Meta:
+        model = User
+        fields = ("full_name", "phone")
+        widgets = {
+            "full_name": forms.TextInput(attrs={"placeholder": "Иванова Анна Сергеевна"}),
+            "phone": forms.TextInput(attrs={"placeholder": "+7 900 000-00-00"}),
+        }
+
+    def clean_phone(self):
+        phone = self.cleaned_data["phone"]
+        if phone:
+            digits = "".join(ch for ch in phone if ch.isdigit())
+            if len(digits) < 10:
+                raise ValidationError("Укажите номер в формате +7 900 000-00-00.")
+        return phone

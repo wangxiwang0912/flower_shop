@@ -13,6 +13,11 @@
         <dt>Дата регистрации</dt><dd>{{ user.date_joined|date:"d.m.Y" }}</dd>
     </dl>
 
+    <p>
+        <a class="btn btn-small" href="{% url 'shop:profile_edit' %}">Редактировать данные</a>
+        <a class="btn btn-small btn-ghost" href="{% url 'shop:password_change' %}">Изменить пароль</a>
+    </p>
+
     <div class="profile-orders">
         <h3>Последние заказы</h3>
         {% if orders %}

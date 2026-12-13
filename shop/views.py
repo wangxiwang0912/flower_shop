@@ -10,7 +10,8 @@ from django.contrib import messages
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
-from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth import update_session_auth_hash
 from django.db import transaction
 from django.db.models import Q
 from django.http import HttpResponseRedirect
@@ -19,7 +20,7 @@ from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .cart import Cart
-from .forms import CheckoutForm, RegisterForm
+from .forms import CheckoutForm, ProfileForm, RegisterForm
 from .models import Bouquet, Order, OrderItem
 
 
@@ -224,6 +225,30 @@ def profile(request):
     """Личный кабинет: данные клиента и краткая история заказов."""
     orders = request.user.orders.all()[:5]
     return render(request, "shop/profile.html", {"orders": orders})
+
+
+@login_required
+def profile_edit(request):
+    """Редактирование ФИО и телефона клиента."""
+    form = ProfileForm(request.POST or None, instance=request.user)
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Данные профиля обновлены.")
+        return redirect("shop:profile")
+    return render(request, "shop/profile_edit.html", {"form": form})
+
+
+@login_required
+def password_change(request):
+    """Смена пароля: старый пароль + новый дважды."""
+    form = PasswordChangeForm(request.user, request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        # обновляем хэш в текущей сессии, чтобы пользователя не разлогинило
+        update_session_auth_hash(request, user)
+        messages.success(request, "Пароль изменён.")
+        return redirect("shop:profile")
+    return render(request, "shop/password_change.html", {"form": form})
 
 
 # ------------------------------------------------------------ Информация ----

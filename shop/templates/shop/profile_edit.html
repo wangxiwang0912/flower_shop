@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Редактирование профиля — Цветочная лавка{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+    <a href="{% url 'shop:profile' %}">Личный кабинет</a> / <span>Редактирование данных</span>
+</nav>
+
+<div class="auth-card">
+    <h1>Данные профиля</h1>
+    <p class="muted">Email используется как логин и в этой форме не меняется:
+       {{ user.email }}</p>
+
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-block">Сохранить</button>
+    </form>
+
+    <p class="muted small">
+        <a href="{% url 'shop:password_change' %}">Изменить пароль</a> ·
+        <a href="{% url 'shop:profile' %}">Вернуться в кабинет</a>
+    </p>
+</div>
+{% endblock %}
