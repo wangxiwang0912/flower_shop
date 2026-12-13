@@ -1,0 +1,56 @@
+digraph ER {
+  graph [rankdir=LR, fontname="Times New Roman", fontsize=13, nodesep=0.7, ranksep=1.1, bgcolor="white", pad=0.3];
+  node  [shape=plaintext, fontname="Times New Roman", fontsize=13];
+  edge  [fontname="Times New Roman", fontsize=13, color="#b4526c", penwidth=1.4, arrowhead=crow, arrowtail=none, dir=both];
+
+  user [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f5" COLOR="#d16a86">
+      <TR><TD BGCOLOR="#d16a86"><FONT COLOR="white"><B>User (Пользователь)</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B>  id: int</TD></TR>
+      <TR><TD ALIGN="LEFT">email: str (логин)</TD></TR>
+      <TR><TD ALIGN="LEFT">password_hash: str</TD></TR>
+      <TR><TD ALIGN="LEFT">full_name: str</TD></TR>
+      <TR><TD ALIGN="LEFT">phone: str</TD></TR>
+    </TABLE>>];
+
+  order [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f5" COLOR="#d16a86">
+      <TR><TD BGCOLOR="#d16a86"><FONT COLOR="white"><B>Order (Заказ)</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B>  id: int</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B>  user_id: int</TD></TR>
+      <TR><TD ALIGN="LEFT">customer_name: str</TD></TR>
+      <TR><TD ALIGN="LEFT">phone: str</TD></TR>
+      <TR><TD ALIGN="LEFT">delivery_address: str</TD></TR>
+      <TR><TD ALIGN="LEFT">total_price: decimal</TD></TR>
+      <TR><TD ALIGN="LEFT">status: str</TD></TR>
+      <TR><TD ALIGN="LEFT">delivery_date: datetime</TD></TR>
+      <TR><TD ALIGN="LEFT">created_at: datetime</TD></TR>
+    </TABLE>>];
+
+  item [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#f4f7f4" COLOR="#4e7a58">
+      <TR><TD BGCOLOR="#4e7a58"><FONT COLOR="white"><B>OrderItem (Позиция)</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B>  id: int</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B>  order_id: int</TD></TR>
+      <TR><TD ALIGN="LEFT"><B>FK</B>  bouquet_id: int</TD></TR>
+      <TR><TD ALIGN="LEFT">quantity: int</TD></TR>
+      <TR><TD ALIGN="LEFT">unit_price: decimal</TD></TR>
+    </TABLE>>];
+
+  bouquet [label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" BGCOLOR="#fdf3f5" COLOR="#d16a86">
+      <TR><TD BGCOLOR="#d16a86"><FONT COLOR="white"><B>Bouquet (Букет)</B></FONT></TD></TR>
+      <TR><TD ALIGN="LEFT"><B>PK</B>  id: int</TD></TR>
+      <TR><TD ALIGN="LEFT">name: str</TD></TR>
+      <TR><TD ALIGN="LEFT">description: str</TD></TR>
+      <TR><TD ALIGN="LEFT">price: decimal</TD></TR>
+      <TR><TD ALIGN="LEFT">composition: list</TD></TR>
+      <TR><TD ALIGN="LEFT">image_url: str</TD></TR>
+      <TR><TD ALIGN="LEFT">in_stock: bool</TD></TR>
+      <TR><TD ALIGN="LEFT">category: str</TD></TR>
+    </TABLE>>];
+
+  user  -> order   [label="1 : M\nоформляет"];
+  order -> item    [label="1 : M\nсодержит"];
+  bouquet -> item  [label="1 : M\nвходит в"];
+}
