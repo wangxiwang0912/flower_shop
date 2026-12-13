@@ -1,0 +1,71 @@
+{% load static %}<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Цветочная лавка — заказ букетов онлайн{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="logo" href="{% url 'shop:home' %}">
+            <span class="logo-mark">✿</span>
+            <span class="logo-text">Цветочная лавка</span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="{% url 'shop:catalog' %}">Каталог</a>
+            <a href="{% url 'shop:about' %}">О нас</a>
+            <a href="{% url 'shop:contacts' %}">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <a class="cart-link" href="{% url 'shop:cart_detail' %}">
+                Корзина
+                {% if cart_items_count %}<span class="badge">{{ cart_items_count }}</span>{% endif %}
+            </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'shop:profile' %}">{{ user.full_name|default:user.email }}</a>
+                <form action="{% url 'shop:logout' %}" method="post" class="inline-form">
+                    {% csrf_token %}
+                    <button type="submit" class="link-button">Выйти</button>
+                </form>
+            {% else %}
+                <a href="{% url 'shop:login' %}">Вход</a>
+                <a class="btn btn-small" href="{% url 'shop:register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+{% if messages %}
+    <div class="container messages">
+        {% for message in messages %}
+            <div class="message message-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<main class="container">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div>
+            <strong>Цветочная лавка</strong><br>
+            Доставка букетов по городу ежедневно с 9:00 до 21:00
+        </div>
+        <div>
+            Телефон: +7 (495) 000-00-00<br>
+            Почта: order@flowershop.ru
+        </div>
+        <div>
+            <a href="{% url 'shop:about' %}">О магазине</a> ·
+            <a href="{% url 'shop:contacts' %}">Контакты</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

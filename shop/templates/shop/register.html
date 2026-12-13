@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — Цветочная лавка{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <h1>Регистрация</h1>
+    <p class="muted">Аккаунт позволит отслеживать историю заказов и не вводить данные повторно.</p>
+    <form method="post" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="field">
+                <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                {{ field }}
+                {% if field.help_text %}<small class="muted">{{ field.help_text|safe }}</small>{% endif %}
+                {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+            </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-block">Создать аккаунт</button>
+    </form>
+    <p class="muted">Уже есть аккаунт? <a href="{% url 'shop:login' %}">Войти</a></p>
+</div>
+{% endblock %}

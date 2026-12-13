@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Мои заказы — Цветочная лавка{% endblock %}
+
+{% block content %}
+<h1>Мои заказы</h1>
+
+{% if orders %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>№</th>
+            <th>Дата оформления</th>
+            <th>Доставка</th>
+            <th>Сумма</th>
+            <th>Статус</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for order in orders %}
+            <tr>
+                <td>{{ order.pk }}</td>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+                <td>{{ order.delivery_date|date:"d.m.Y H:i" }}</td>
+                <td>{{ order.total_price|floatformat:0 }} ₽</td>
+                <td><span class="status">{{ order.status }}</span></td>
+                <td><a href="{% url 'shop:order_detail' order.pk %}">Подробнее</a></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="empty">У вас пока нет заказов. <a href="{% url 'shop:catalog' %}">Выбрать букет →</a></p>
+{% endif %}
+{% endblock %}

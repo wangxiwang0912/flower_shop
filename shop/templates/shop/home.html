@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Цветочная лавка — букеты с доставкой{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-text">
+        <p class="eyebrow">Доставка цветов по городу</p>
+        <h1>Букеты, которые говорят за вас</h1>
+        <p>Свежие авторские композиции, бережная упаковка и доставка к указанному часу.
+           Выберите букет в каталоге, добавьте его в корзину и оформите заказ за пару минут.</p>
+        <a class="btn btn-large" href="{% url 'shop:catalog' %}">Перейти в каталог</a>
+    </div>
+    <div class="hero-deco" aria-hidden="true">✿</div>
+</section>
+
+<section class="section">
+    <h2>Категории</h2>
+    <div class="chips">
+        {% for value, label in categories %}
+            <a class="chip" href="{% url 'shop:catalog' %}?category={{ value|urlencode }}">{{ label }}</a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-head">
+        <h2>Хиты продаж</h2>
+        <a href="{% url 'shop:catalog' %}">Смотреть все →</a>
+    </div>
+    {% if featured %}
+        <div class="grid">
+            {% for bouquet in featured %}
+                {% include "shop/_bouquet_card.html" %}
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">Каталог пока пуст — добавьте букеты в административной панели
+            или выполните <code>python manage.py seed_demo</code>.</p>
+    {% endif %}
+</section>
+
+<section class="section steps">
+    <h2>Как оформить заказ</h2>
+    <ol class="steps-list">
+        <li><strong>Выберите букет</strong> в каталоге и добавьте его в корзину.</li>
+        <li><strong>Укажите контакты</strong>, адрес и желаемое время доставки.</li>
+        <li><strong>Подтвердите заказ</strong> — сумма рассчитывается автоматически.</li>
+        <li><strong>Получите букет</strong> в назначенное время.</li>
+    </ol>
+</section>
+{% endblock %}

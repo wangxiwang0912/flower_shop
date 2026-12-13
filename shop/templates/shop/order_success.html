@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Заказ №{{ order.pk }} оформлен — Цветочная лавка{% endblock %}
+
+{% block content %}
+<div class="success-card">
+    <div class="success-icon">✓</div>
+    <h1>Заказ №{{ order.pk }} принят</h1>
+    <p>Спасибо! Менеджер свяжется с вами по телефону {{ order.phone }}
+       для подтверждения деталей доставки.</p>
+
+    <dl class="details">
+        <dt>Статус</dt><dd><span class="status status-new">{{ order.status }}</span></dd>
+        <dt>Получатель</dt><dd>{{ order.customer_name }}</dd>
+        <dt>Адрес доставки</dt><dd>{{ order.delivery_address }}</dd>
+        <dt>Дата и время</dt><dd>{{ order.delivery_date|date:"d.m.Y H:i" }}</dd>
+        <dt>Итоговая сумма</dt><dd><strong>{{ order.total_price|floatformat:0 }} ₽</strong></dd>
+    </dl>
+
+    <h3>Состав заказа</h3>
+    <ul class="summary-list">
+        {% for item in order.items.all %}
+            <li>
+                <span>{{ item.bouquet.name }} × {{ item.quantity }}</span>
+                <span>{{ item.subtotal|floatformat:0 }} ₽</span>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <div class="cart-actions">
+        <a class="btn btn-ghost" href="{% url 'shop:catalog' %}">Вернуться в каталог</a>
+        {% if user.is_authenticated %}
+            <a class="btn" href="{% url 'shop:order_list' %}">Мои заказы</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

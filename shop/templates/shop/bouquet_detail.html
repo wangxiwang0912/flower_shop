@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}{{ bouquet.name }} — Цветочная лавка{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+    <a href="{% url 'shop:home' %}">Главная</a> /
+    <a href="{% url 'shop:catalog' %}">Каталог</a> /
+    <span>{{ bouquet.name }}</span>
+</nav>
+
+<div class="product">
+    <div class="product-image">
+        {% if bouquet.image_url %}
+            <img src="{{ bouquet.image_url }}" alt="{{ bouquet.name }}">
+        {% else %}
+            <span class="card-placeholder big">✿</span>
+        {% endif %}
+    </div>
+
+    <div class="product-info">
+        <span class="tag">{{ bouquet.category }}</span>
+        <h1>{{ bouquet.name }}</h1>
+        <p class="product-price">{{ bouquet.price|floatformat:0 }} ₽</p>
+        <p>{{ bouquet.description }}</p>
+
+        <h3>Состав</h3>
+        <p class="composition">{{ bouquet.composition_text|default:"—" }}</p>
+
+        <p class="stock">
+            {% if bouquet.in_stock %}
+                <span class="in-stock">В наличии</span>
+            {% else %}
+                <span class="out-stock">Нет в наличии</span>
+            {% endif %}
+        </p>
+
+        {% if bouquet.in_stock %}
+            <form class="add-to-cart" action="{% url 'shop:cart_add' bouquet.pk %}" method="post">
+                {% csrf_token %}
+                <label for="quantity">Количество</label>
+                <input id="quantity" type="number" name="quantity" value="1" min="1" max="50">
+                <button type="submit" class="btn btn-large">Добавить в корзину</button>
+            </form>
+        {% else %}
+            <button type="button" class="btn btn-large" disabled>Нет в наличии</button>
+        {% endif %}
+    </div>
+</div>
+
+{% if similar %}
+    <section class="section">
+        <h2>Похожие букеты</h2>
+        <div class="grid">
+            {% for bouquet in similar %}
+                {% include "shop/_bouquet_card.html" %}
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+{% endblock %}

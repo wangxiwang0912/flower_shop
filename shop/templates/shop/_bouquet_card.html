@@ -1,0 +1,24 @@
+<article class="card">
+    <a class="card-image" href="{{ bouquet.get_absolute_url }}">
+        {% if bouquet.image_url %}
+            <img src="{{ bouquet.image_url }}" alt="{{ bouquet.name }}" loading="lazy">
+        {% else %}
+            <span class="card-placeholder">✿</span>
+        {% endif %}
+        {% if not bouquet.in_stock %}<span class="tag tag-muted">Нет в наличии</span>{% endif %}
+    </a>
+    <div class="card-body">
+        <span class="tag">{{ bouquet.category }}</span>
+        <h3><a href="{{ bouquet.get_absolute_url }}">{{ bouquet.name }}</a></h3>
+        <p class="card-price">{{ bouquet.price|floatformat:0 }} ₽</p>
+        {% if bouquet.in_stock %}
+            <form action="{% url 'shop:cart_add' bouquet.pk %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.path }}">
+                <button type="submit" class="btn btn-block">В корзину</button>
+            </form>
+        {% else %}
+            <button type="button" class="btn btn-block" disabled>Нет в наличии</button>
+        {% endif %}
+    </div>
+</article>

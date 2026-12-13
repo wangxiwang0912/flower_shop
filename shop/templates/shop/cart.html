@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — Цветочная лавка{% endblock %}
+
+{% block content %}
+<h1>Корзина</h1>
+
+{% if cart|length %}
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Букет</th>
+            <th>Цена</th>
+            <th>Количество</th>
+            <th>Сумма</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for item in cart %}
+            <tr>
+                <td>
+                    <a href="{{ item.bouquet.get_absolute_url }}">{{ item.bouquet.name }}</a>
+                    <div class="muted small">{{ item.bouquet.category }}</div>
+                </td>
+                <td>{{ item.price|floatformat:0 }} ₽</td>
+                <td>
+                    <form class="qty-form" action="{% url 'shop:cart_update' item.bouquet.pk %}" method="post">
+                        {% csrf_token %}
+                        <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="50">
+                        <button type="submit" class="btn btn-small">Обновить</button>
+                    </form>
+                </td>
+                <td>{{ item.subtotal|floatformat:0 }} ₽</td>
+                <td>
+                    <form action="{% url 'shop:cart_remove' item.bouquet.pk %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="link-button">Удалить</button>
+                    </form>
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="cart-summary">
+        <div class="cart-total">
+            Итого к оплате: <strong>{{ total|floatformat:0 }} ₽</strong>
+        </div>
+        <div class="cart-actions">
+            <a class="btn btn-ghost" href="{% url 'shop:catalog' %}">Продолжить покупки</a>
+            <a class="btn btn-large" href="{% url 'shop:checkout' %}">Оформить заказ</a>
+        </div>
+    </div>
+{% else %}
+    <p class="empty">Корзина пуста. <a href="{% url 'shop:catalog' %}">Перейти в каталог →</a></p>
+{% endif %}
+{% endblock %}

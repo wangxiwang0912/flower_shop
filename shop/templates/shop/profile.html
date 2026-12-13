@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — Цветочная лавка{% endblock %}
+
+{% block content %}
+<h1>Личный кабинет</h1>
+
+<div class="profile">
+    <dl class="details">
+        <dt>ФИО</dt><dd>{{ user.full_name|default:"—" }}</dd>
+        <dt>Email</dt><dd>{{ user.email }}</dd>
+        <dt>Телефон</dt><dd>{{ user.phone|default:"—" }}</dd>
+        <dt>Дата регистрации</dt><dd>{{ user.date_joined|date:"d.m.Y" }}</dd>
+    </dl>
+
+    <div class="profile-orders">
+        <h3>Последние заказы</h3>
+        {% if orders %}
+            <ul class="plain-list">
+                {% for order in orders %}
+                    <li>
+                        <a href="{% url 'shop:order_detail' order.pk %}">Заказ №{{ order.pk }}</a>
+                        — {{ order.created_at|date:"d.m.Y" }},
+                        {{ order.total_price|floatformat:0 }} ₽,
+                        <span class="status">{{ order.status }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            <a class="btn btn-ghost" href="{% url 'shop:order_list' %}">Все заказы</a>
+        {% else %}
+            <p class="muted">Заказов пока нет.</p>
+            <a class="btn" href="{% url 'shop:catalog' %}">Выбрать букет</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

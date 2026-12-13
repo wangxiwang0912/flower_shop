@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка сервера — Цветочная лавка{% endblock %}
+
+{% block content %}
+<div class="success-card">
+    <h1>500 — внутренняя ошибка сервера</h1>
+    <p>Мы уже знаем о проблеме. Попробуйте обновить страницу чуть позже.</p>
+    <a class="btn" href="{% url 'shop:home' %}">На главную</a>
+</div>
+{% endblock %}

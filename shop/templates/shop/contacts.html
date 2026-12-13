@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Контакты — Цветочная лавка{% endblock %}
+
+{% block content %}
+<h1>Контакты</h1>
+
+<div class="contacts">
+    <dl class="details">
+        <dt>Салон</dt><dd>г. Москва, ул. Цветочная, д. 12</dd>
+        <dt>Телефон</dt><dd><a href="tel:+74950000000">+7 (495) 000-00-00</a></dd>
+        <dt>Email</dt><dd><a href="mailto:order@flowershop.ru">order@flowershop.ru</a></dd>
+        <dt>Режим работы</dt><dd>Ежедневно с 9:00 до 21:00</dd>
+        <dt>Доставка</dt><dd>Ежедневно с 9:00 до 21:00, по предварительному заказу</dd>
+    </dl>
+
+    <form class="contacts-form" method="post" action="{% url 'shop:contacts' %}">
+        {% csrf_token %}
+        <h3>Написать нам</h3>
+        <div class="field">
+            <label for="name">Имя</label>
+            <input id="name" type="text" name="name" placeholder="Как к вам обращаться">
+        </div>
+        <div class="field">
+            <label for="phone">Телефон</label>
+            <input id="phone" type="tel" name="phone" placeholder="+7 900 000-00-00">
+        </div>
+        <div class="field">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn">Отправить</button>
+        <p class="muted small">Форма обратной связи — прототип: обработка сообщений
+            будет реализована на следующем этапе.</p>
+    </form>
+</div>
+{% endblock %}

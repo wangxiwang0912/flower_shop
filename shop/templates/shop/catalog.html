@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Каталог букетов — Цветочная лавка{% endblock %}
+
+{% block content %}
+<h1>Каталог букетов</h1>
+<p class="muted">Найдено позиций: {{ total_found }}</p>
+
+<form class="filters" method="get" action="{% url 'shop:catalog' %}">
+    <input type="search" name="q" value="{{ query }}" placeholder="Поиск по названию или составу">
+    <select name="category">
+        <option value="">Все категории</option>
+        {% for value, label in categories %}
+            <option value="{{ value }}" {% if value == selected_category %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <select name="sort">
+        <option value="">Сначала новые</option>
+        <option value="price_asc" {% if selected_sort == 'price_asc' %}selected{% endif %}>Сначала дешевле</option>
+        <option value="price_desc" {% if selected_sort == 'price_desc' %}selected{% endif %}>Сначала дороже</option>
+    </select>
+    <button type="submit" class="btn">Применить</button>
+    {% if query or selected_category or selected_sort %}
+        <a class="btn btn-ghost" href="{% url 'shop:catalog' %}">Сбросить</a>
+    {% endif %}
+</form>
+
+{% if bouquets %}
+    <div class="grid">
+        {% for bouquet in bouquets %}
+            {% include "shop/_bouquet_card.html" %}
+        {% endfor %}
+    </div>
+{% else %}
+    <p class="empty">По вашему запросу ничего не найдено. Попробуйте изменить фильтры.</p>
+{% endif %}
+{% endblock %}

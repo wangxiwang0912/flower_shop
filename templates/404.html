@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — Цветочная лавка{% endblock %}
+
+{% block content %}
+<div class="success-card">
+    <h1>404 — страница не найдена</h1>
+    <p>Возможно, букет уже продан или адрес указан с ошибкой.</p>
+    <a class="btn" href="{% url 'shop:home' %}">На главную</a>
+    <a class="btn btn-ghost" href="{% url 'shop:catalog' %}">В каталог</a>
+</div>
+{% endblock %}
